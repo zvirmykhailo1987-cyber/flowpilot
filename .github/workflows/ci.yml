@@ -28,10 +28,6 @@ jobs:
         run: pnpm test
       - name: The frozen flow is the code in the tree (prompt + schema + policy + guard)
         run: pnpm flow:hash --check
-      - name: Synthetic sites must give the committed screen corpora byte for byte
-        run: pnpm eval corpus --split train --check && pnpm eval corpus --split heldout --check && pnpm eval corpus --split test --check && pnpm eval corpus --split test2 --check && pnpm eval corpus --split test3 --check && pnpm eval corpus --split test4 --check
-      - name: End to end in a headless browser
-        run: pnpm e2e
       - name: The whole path on a real Postgres (API -> outbox -> dispatcher -> worker -> API)
         run: |
           docker compose up -d --wait db
@@ -52,3 +48,38 @@ jobs:
         run: pnpm audit --prod --audit-level high
       - name: Mutation check (every injected bug must break the test it names)
         run: pnpm mutation
+
+  # The two long browser steps run as their own jobs, in parallel with the one above.
+  corpus:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      FLOWPILOT_REPLAY_ONLY: "1"  # CI never calls a model: every answer comes from evals/cassettes
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @flowpilot/evals exec playwright install --with-deps chromium
+      - name: Synthetic sites must give the committed screen corpora byte for byte
+        run: pnpm eval corpus --split train --check && pnpm eval corpus --split heldout --check && pnpm eval corpus --split test --check && pnpm eval corpus --split test2 --check && pnpm eval corpus --split test3 --check && pnpm eval corpus --split test4 --check
+
+  e2e:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    env:
+      FLOWPILOT_REPLAY_ONLY: "1"  # CI never calls a model: every answer comes from evals/cassettes
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @flowpilot/evals exec playwright install --with-deps chromium
+      - name: End to end in a headless browser
+        run: pnpm e2e
