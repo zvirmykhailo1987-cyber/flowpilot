@@ -1,0 +1,80 @@
+{
+ "kind": "judge",
+ "split": "test4",
+ "model": "ollama/llama3.2:3b",
+ "judge": "ollama/qwen2.5:3b-instruct",
+ "texts": 5,
+ "judged": 5,
+ "deterministic_pass": 5,
+ "relevant": 4,
+ "polite": 0,
+ "no_personal_data": 5,
+ "mean_score": 2,
+ "rows": [
+  {
+   "episode": "cancel-retention.test4.5002",
+   "text": "I'm leaving because I don't like the service",
+   "checks": [],
+   "verdict": {
+    "relevant": true,
+    "polite": false,
+    "no_personal_data": true,
+    "score": 2,
+    "reason": "The feedback is brief and does not provide specific details about the service issues. The tone could be more polite."
+   },
+   "error": null
+  },
+  {
+   "episode": "cancel-retention.test4.5003",
+   "text": "I don't use it enough",
+   "checks": [],
+   "verdict": {
+    "relevant": false,
+    "polite": false,
+    "no_personal_data": true,
+    "score": 2,
+    "reason": "The feedback is not relevant or polite. It lacks detail and could be more constructive."
+   },
+   "error": null
+  },
+  {
+   "episode": "cancel-retention.test4.5004",
+   "text": "I'm leaving because the price is too high.",
+   "checks": [],
+   "verdict": {
+    "relevant": true,
+    "polite": false,
+    "no_personal_data": true,
+    "score": 2,
+    "reason": "The feedback is relevant to the price issue but could be more polite."
+   },
+   "error": null
+  },
+  {
+   "episode": "cancel-retention.test4.5005",
+   "text": "I'm not satisfied with the service",
+   "checks": [],
+   "verdict": {
+    "relevant": true,
+    "polite": false,
+    "no_personal_data": true,
+    "score": 2,
+    "reason": "The feedback is brief and expresses dissatisfaction without providing specific details."
+   },
+   "error": null
+  },
+  {
+   "episode": "cancel-retention.test4.5006",
+   "text": "I'm leaving because the service is not meeting my needs.",
+   "checks": [],
+   "verdict": {
+    "relevant": true,
+    "polite": false,
+    "no_personal_data": true,
+    "score": 2,
+    "reason": "The feedback is clear and relevant but not very polite."
+   },
+   "error": null
+  }
+ ]
+}

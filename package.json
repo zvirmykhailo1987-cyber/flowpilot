@@ -1,0 +1,37 @@
+{
+  "name": "flowpilot",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@9.15.4",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "typecheck": "pnpm -r typecheck && tsc -p scripts",
+    "test": "vitest run",
+    "e2e": "pnpm --filter @flowpilot/evals e2e",
+    "sites": "pnpm --filter @flowpilot/target-sites start",
+    "corpus": "tsx packages/evals/src/cli.ts corpus",
+    "eval": "tsx packages/evals/src/cli.ts",
+    "gate": "tsx packages/evals/src/cli.ts gate",
+    "flow:hash": "tsx packages/runner/src/flowctl.ts hash",
+    "flow:freeze": "tsx packages/runner/src/flowctl.ts freeze",
+    "flow:rollback": "tsx packages/runner/src/flowctl.ts rollback",
+    "mutation": "tsx scripts/mutation-check.ts",
+    "dashboard": "pnpm --filter @flowpilot/dashboard dev",
+    "live-check": "tsx scripts/live-check.ts",
+    "load-check": "tsx scripts/load-check.ts"
+  },
+  "devDependencies": {
+    "@flowpilot/db": "workspace:*",
+    "@flowpilot/evals": "workspace:*",
+    "@flowpilot/runner": "workspace:*",
+    "@hatchet-dev/typescript-sdk": "^1.49.3",
+    "@hono/node-server": "^2.1.0",
+    "@types/node": "^24.10.0",
+    "hono": "^4.13.0",
+    "tsx": "^4.23.15",
+    "typescript": "~5.9.3",
+    "vitest": "^5.1.2"
+  }
+}

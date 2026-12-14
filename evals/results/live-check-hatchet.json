@@ -1,0 +1,47 @@
+{
+ "kind": "live-check",
+ "database": "postgres (compose.yaml db)",
+ "queue": "self-hosted Hatchet (compose.yaml), separate worker process",
+ "checks": [
+  {
+   "check": "unauthenticated POST is refused",
+   "ok": true
+  },
+  {
+   "check": "invalid request is refused",
+   "ok": true
+  },
+  {
+   "check": "POST /runs quiz-subscribe → 202 queued, arm A",
+   "ok": true
+  },
+  {
+   "check": "POST /runs cancel-retention → 202 queued, arm A",
+   "ok": true
+  },
+  {
+   "check": "dispatcher hands both outbox messages to Hatchet",
+   "ok": true,
+   "detail": "4 dispatched"
+  },
+  {
+   "check": "a visit whose first attempt hit a dead site is retried by Hatchet and succeeds",
+   "ok": true,
+   "detail": "2 attempts"
+  },
+  {
+   "check": "run of quiz-subscribe finished with success and its steps",
+   "ok": true,
+   "detail": "7 steps, attempt 1"
+  },
+  {
+   "check": "run of cancel-retention finished with success and its steps",
+   "ok": true,
+   "detail": "7 steps, attempt 1"
+  },
+  {
+   "check": "per-model stats include the runs",
+   "ok": true
+  }
+ ]
+}

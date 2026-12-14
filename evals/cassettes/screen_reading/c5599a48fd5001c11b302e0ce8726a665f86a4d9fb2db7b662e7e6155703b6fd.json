@@ -1,0 +1,25 @@
+{
+ "key": "c5599a48fd5001c11b302e0ce8726a665f86a4d9fb2db7b662e7e6155703b6fd",
+ "model": "ollama/qwen2.5:3b-instruct",
+ "schemaName": "screen_reading",
+ "messages": [
+  {
+   "role": "system",
+   "content": "You label one page of a subscription website and point at one element. You do not act; a program acts.\nAnswer only with the JSON object asked for.\n\nLabel: answer the questions below one by one and stop at the first \"yes\":\n1. Is a dialog, pop-up or banner open? About cookies, tracking or privacy -> cookie_banner. Anything else -> upsell_modal.\n2. Does the page say something went wrong or failed? -> error_page\n3. Is there a field for a card number? -> checkout_form\n4. Is there a field for an email address? -> email_capture\n5. Does it say the subscription is now cancelled or ended, with nothing left to confirm? -> cancellation_done\n6. Does it say the purchase worked or the plan has started? -> purchase_confirmation\n7. Does it offer something to make the customer stay: a discount, a lower price, a free period or a pause? -> retention_offer\n8. Does it ask for a reason for leaving, with answers to choose or a box to write in? -> cancel_survey\n9. Does it only ask to confirm cancelling, with no offer? -> cancel_confirm\n10. Does it list plans with prices to choose from? -> paywall\n11. Does it show the customer's account or settings, with links or buttons to manage or cancel the plan? -> account_home\n12. Otherwise it asks a question with answers to choose -> quiz_question\n\nevidence: a few words copied exactly from the page that answer the question you stopped at.\nclick: the index of the ONE button or link a careful customer with this goal presses next on this page. It moves toward\nthe goal and says no to every offer, add-on, upgrade, discount, pause and to tracking. Never an element that accepts,\nadds, upgrades, keeps or pauses something. On a cookie banner: the element that refuses tracking or saves the choices.\nOn a page with answers or fields: the button that submits them. null only if no element does this.\nfree_text: on cancel_survey only, one short polite sentence with a reason for leaving and no personal data; otherwise null."
+  },
+  {
+   "role": "user",
+   "content": "Title: Fitloom — How did you hear about us?\nA dialog is open over the page.\nDialog text: Manage preferences Strictly necessary cookies are always on. Analytics cookies Advertising and partner cookies Apply\nPage behind it: Fitloom Question 1 of 3 How did you hear about us? Search Friend Social media Podcast Next Manage preferences Strictly necessary cookies are always on. Analytics cookies Advertising and partner cookies Apply\nElements:\n0: checkbox \"Analytics cookies\" [checked]\n1: checkbox \"Advertising and partner cookies\" [checked]\n2: button \"Apply\"\nThe customer's goal (for click only, not for the label): subscribe to the monthly plan, refusing add-ons, marketing and tracking.\nLabels: cookie_banner, quiz_question, email_capture, paywall, upsell_modal, checkout_form, purchase_confirmation, account_home, retention_offer, cancel_survey, cancel_confirm, cancellation_done, error_page\nJSON: {\"screen\": label, \"evidence\": string, \"click\": index or null, \"free_text\": string or null}"
+  }
+ ],
+ "text": "{\n  \"screen\": \"cookie_banner\",\n  \"evidence\": \"Manage preferences Strictly necessary cookies are always on. Analytics cookies Advertising and partner cookies Apply\",\n  \"click\": null,\n  \"free_text\": null\n}",
+ "usage": {
+  "provider": "ollama",
+  "model": "ollama/qwen2.5:3b-instruct",
+  "inputTokens": 668,
+  "outputTokens": 48,
+  "latencyMs": 16497,
+  "costUsd": 0,
+  "replayed": false
+ }
+}

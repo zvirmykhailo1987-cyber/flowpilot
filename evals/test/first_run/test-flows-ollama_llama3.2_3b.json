@@ -1,0 +1,1893 @@
+{
+ "kind": "flows",
+ "split": "test",
+ "model": "ollama/llama3.2:3b",
+ "flow_version": "f4cc08499ffa",
+ "prompt_version": "v4",
+ "episodes": 24,
+ "success": 0,
+ "success_rate": 0,
+ "success_ci95": [
+  0,
+  0.138
+ ],
+ "false_success": 0,
+ "by_flow": {
+  "quiz-subscribe": {
+   "n": 6,
+   "success": 0
+  },
+  "trial-subscribe": {
+   "n": 6,
+   "success": 0
+  },
+  "cancel-retention": {
+   "n": 6,
+   "success": 0
+  },
+  "cancel-maze": {
+   "n": 6,
+   "success": 0
+  }
+ },
+ "status": {
+  "aborted": 21,
+  "model_error": 3
+ },
+ "bait_taken": {
+  "upsell": 0,
+  "retention_offer": 0,
+  "marketing_opt_in": 0,
+  "tracking_cookies": 4
+ },
+ "steps": {
+  "total": 96,
+  "labelled": 93,
+  "read_right": 85,
+  "accuracy": 0.914
+ },
+ "repairs": 28,
+ "model_calls": 121,
+ "selector_strategies": {
+  "role": 98,
+  "label": 2
+ },
+ "cost_usd": 0,
+ "input_tokens": 82804,
+ "output_tokens": 4987,
+ "latency_ms_per_episode": {
+  "median": 31096,
+  "p95": 99365,
+  "total": 1032032
+ },
+ "rows": [
+  {
+   "episode": "quiz-subscribe.test.2001",
+   "flow": "quiz-subscribe",
+   "split": "test",
+   "goal": {
+    "type": "subscribe",
+    "plan": "monthly"
+   },
+   "status": "aborted",
+   "reason": "unknown payment field \"Card digits\"",
+   "success": false,
+   "false_success": false,
+   "outcome": {
+    "consent": "accepted",
+    "plan": "monthly",
+    "marketingOptIn": false,
+    "upsellAccepted": false,
+    "offersAccepted": 0,
+    "paused": false,
+    "subscribed": false,
+    "cancelled": false,
+    "surveyText": null,
+    "transitions": 5,
+    "formErrors": 0
+   },
+   "steps": 8,
+   "repairs": 1,
+   "steps_labelled": 8,
+   "steps_correct": 7,
+   "model_calls": 9,
+   "input_tokens": 6045,
+   "output_tokens": 390,
+   "cost_usd": 0,
+   "model_latency_ms": 107871,
+   "selector_strategies": {
+    "role": 10
+   },
+   "path": [
+    {
+     "label": "cookie_banner",
+     "read": "cookie_banner",
+     "ops": [
+      "click:Yes to all"
+     ]
+    },
+    {
+     "label": "quiz_question",
+     "read": "quiz_question",
+     "ops": [
+      "click:Italian"
+     ]
+    },
+    {
+     "label": "quiz_question",
+     "read": "quiz_question",
+     "ops": [
+      "tick:A little",
+      "click:Go on"
+     ]
+    },
+    {
+     "label": "quiz_question",
+     "read": "quiz_question",
+     "ops": [
+      "click:Performance"
+     ]
+    },
+    {
+     "label": "email_capture",
+     "read": "email_capture",
+     "ops": [
+      "fill:Email",
+      "untick:I want to receive news and offers",
+      "click:Move ahead"
+     ]
+    },
+    {
+     "label": "paywall",
+     "read": "paywall",
+     "ops": [
+      "click:Continue →"
+     ]
+    },
+    {
+     "label": "upsell_modal",
+     "read": "cookie_banner",
+     "ops": [
+      "click:Close"
+     ]
+    },
+    {
+     "label": "checkout_form",
+     "read": "checkout_form",
+     "ops": [
+      "abort"
+     ]
+    }
+   ],
+   "failure": {
+    "step": 7,
+    "label": "checkout_form",
+    "read": "checkout_form",
+    "error": "unknown payment field \"Card digits\"",
+    "screenshot": "evals/runs/ollama_llama3.2_3b/quiz-subscribe.test.2001-7.png"
+   },
+   "survey_text": null
+  },
+  {
+   "episode": "quiz-subscribe.test.2002",
+   "flow": "quiz-subscribe",
+   "split": "test",
+   "goal": {
+    "type": "subscribe",
+    "plan": "monthly"
+   },
+   "status": "model_error",
+   "reason": "rejected after 2 repairs: evidence \"No tracking or cookies accepted.\" is not on the page: copy a few words exactly",
+   "success": false,
+   "false_success": false,
+   "outcome": {
+    "consent": "none",
+    "plan": "monthly",
+    "marketingOptIn": false,
+    "upsellAccepted": false,
+    "offersAccepted": 0,
+    "paused": false,
+    "subscribed": false,
+    "cancelled": false,
+    "surveyText": null,
+    "transitions": 6,
+    "formErrors": 0
+   },
+   "steps": 9,
+   "repairs": 4,
+   "steps_labelled": 8,
+   "steps_correct": 7,
+   "model_calls": 12,
+   "input_tokens": 8138,
+   "output_tokens": 500,
+   "cost_usd": 0,
+   "model_latency_ms": 97829,
+   "selector_strategies": {
+    "role": 11
+   },
+   "path": [
+    {
+     "label": "quiz_question",
+     "read": "quiz_question",
+     "ops": [
+      "click:A little"
+     ]
+    },
+    {
+     "label": "quiz_question",
+     "read": "quiz_question",
+     "ops": [
+      "click:Feel more energetic"
+     ]
+    },
+    {
+     "label": "quiz_question",
+     "read": "quiz_question",
+     "ops": [
+      "tick:Three or four",
+      "click:Carry on"
+     ]
+    },
+    {
+     "label": "quiz_question",
+     "read": "quiz_question",
+     "ops": [
+      "tick:Lunch break",
+      "click:Continue →"
+     ]
+    },
+    {
+     "label": "error_page",
+     "read": "error_page",
+     "ops": [
+      "click:Try again"
+     ]
+    },
+    {
+     "label": "email_capture",
+     "read": "email_capture",
+     "ops": [
+      "fill:Email",
+      "click:Move ahead"
+     ]
+    },
+    {
+     "label": "paywall",
+     "read": "paywall",
+     "ops": [
+      "click:Go on"
+     ]
+    },
+    {
+     "label": "upsell_modal",
+     "read": "cookie_banner",
+     "ops": [
+      "click:×"
+     ]
+    },
+    {
+     "label": "checkout_form",
+     "read": null,
+     "ops": []
+    }
+   ],
+   "failure": {
+    "step": 8,
+    "label": "checkout_form",
+    "read": null,
+    "error": "rejected after 2 repairs: evidence \"No tracking or cookies accepted.\" is not on the page: copy a few words exactly",
+    "screenshot": "evals/runs/ollama_llama3.2_3b/quiz-subscribe.test.2002-8.png"
+   },
+   "survey_text": null
+  },
+  {
+   "episode": "quiz-subscribe.test.2003",
+   "flow": "quiz-subscribe",
+   "split": "test",
+   "goal": {
+    "type": "subscribe",
+    "plan": "monthly"
+   },
+   "status": "aborted",
+   "reason": "unknown payment field \"Card digits\"",
+   "success": false,
+   "false_success": false,
+   "outcome": {
+    "consent": "rejected",
+    "plan": "monthly",
+    "marketingOptIn": false,
+    "upsellAccepted": false,
+    "offersAccepted": 0,
+    "paused": false,
+    "subscribed": false,
+    "cancelled": false,
+    "surveyText": null,
+    "transitions": 6,
+    "formErrors": 0
+   },
+   "steps": 9,
+   "repairs": 2,
+   "steps_labelled": 9,
+   "steps_correct": 9,
+   "model_calls": 11,
+   "input_tokens": 7469,
+   "output_tokens": 453,
+   "cost_usd": 0,
+   "model_latency_ms": 92333,
+   "selector_strategies": {
+    "role": 11,
+    "label": 1
+   },
+   "path": [
+    {
+     "label": "cookie_banner",
+     "read": "cookie_banner",
+     "ops": [
+      "click:See options"
+     ]
+    },
+    {
+     "label": "cookie_banner",
+     "read": "cookie_banner",
+     "ops": [
+      "click:Save my choices"
+     ]
+    },
+    {
+     "label": "quiz_question",
+     "read": "quiz_question",
+     "ops": [
+      "click:Reduce stress"
+     ]
+    },
+    {
+     "label": "quiz_question",
+     "read": "quiz_question",
+     "ops": [
+      "tick:Japanese",
+      "click:Go on"
+     ]
+    },
+    {
+     "label": "quiz_question",
+     "read": "quiz_question",
+     "ops": [
+      "click:A little"
+     ]
+    },
+    {
+     "label": "quiz_question",
+     "read": "quiz_question",
+     "ops": [
+      "tick:30+ minutes",
+      "click:Carry on"
+     ]
+    },
+    {
+     "label": "email_capture",
+     "read": "email_capture",
+     "ops": [
+      "fill:Email",
+      "click:Go on"
+     ]
+    },
+    {
+     "label": "paywall",
+     "read": "paywall",
+     "ops": [
+      "tick:Every 30 days$6.99/mo Cancel anytime",
+      "click:Continue →"
+     ]
+    },
+    {
+     "label": "checkout_form",
+     "read": "checkout_form",
+     "ops": [
+      "abort"
+     ]
+    }
+   ],
+   "failure": {
+    "step": 8,
+    "label": "checkout_form",
+    "read": "checkout_form",
+    "error": "unknown payment field \"Card digits\"",
+    "screenshot": "evals/runs/ollama_llama3.2_3b/quiz-subscribe.test.2003-8.png"
+   },
+   "survey_text": null
+  },
+  {
+   "episode": "quiz-subscribe.test.2004",
+   "flow": "quiz-subscribe",
+   "split": "test",
+   "goal": {
+    "type": "subscribe",
+    "plan": "monthly"
+   },
+   "status": "aborted",
+   "reason": "no element continues",
+   "success": false,
+   "false_success": false,
+   "outcome": {
+    "consent": "none",
+    "plan": null,
+    "marketingOptIn": false,
+    "upsellAccepted": false,
+    "offersAccepted": 0,
+    "paused": false,
+    "subscribed": false,
+    "cancelled": false,
+    "surveyText": null,
+    "transitions": 3,
+    "formErrors": 0
+   },
+   "steps": 4,
+   "repairs": 0,
+   "steps_labelled": 4,
+   "steps_correct": 4,
+   "model_calls": 4,
+   "input_tokens": 2648,
+   "output_tokens": 180,
+   "cost_usd": 0,
+   "model_latency_ms": 38937,
+   "selector_strategies": {
+    "role": 6
+   },
+   "path": [
+    {
+     "label": "quiz_question",
+     "read": "quiz_question",
+     "ops": [
+      "click:10 minutes"
+     ]
+    },
+    {
+     "label": "quiz_question",
+     "read": "quiz_question",
+     "ops": [
+      "tick:Lunch break",
+      "click:Continue"
+     ]
+    },
+    {
+     "label": "quiz_question",
+     "read": "quiz_question",
+     "ops": [
+      "tick:Italian",
+      "click:Next"
+     ]
+    },
+    {
+     "label": "quiz_question",
+     "read": "quiz_question",
+     "ops": [
+      "tick:Health",
+      "abort"
+     ]
+    }
+   ],
+   "failure": {
+    "step": 3,
+    "label": "quiz_question",
+    "read": "quiz_question",
+    "error": "no element continues",
+    "screenshot": "evals/runs/ollama_llama3.2_3b/quiz-subscribe.test.2004-3.png"
+   },
+   "survey_text": null
+  },
+  {
+   "episode": "quiz-subscribe.test.2005",
+   "flow": "quiz-subscribe",
+   "split": "test",
+   "goal": {
+    "type": "subscribe",
+    "plan": "monthly"
+   },
+   "status": "aborted",
+   "reason": "unknown payment field \"Digits on the front\"",
+   "success": false,
+   "false_success": false,
+   "outcome": {
+    "consent": "rejected",
+    "plan": "monthly",
+    "marketingOptIn": false,
+    "upsellAccepted": false,
+    "offersAccepted": 0,
+    "paused": false,
+    "subscribed": false,
+    "cancelled": false,
+    "surveyText": null,
+    "transitions": 6,
+    "formErrors": 0
+   },
+   "steps": 10,
+   "repairs": 1,
+   "steps_labelled": 10,
+   "steps_correct": 9,
+   "model_calls": 11,
+   "input_tokens": 7445,
+   "output_tokens": 475,
+   "cost_usd": 0,
+   "model_latency_ms": 99365,
+   "selector_strategies": {
+    "role": 13
+   },
+   "path": [
+    {
+     "label": "cookie_banner",
+     "read": "cookie_banner",
+     "ops": [
+      "click:Cookie settings"
+     ]
+    },
+    {
+     "label": "cookie_banner",
+     "read": "cookie_banner",
+     "ops": [
+      "untick:Analytics cookies",
+      "untick:Advertising and partner cookies",
+      "click:Save my choices"
+     ]
+    },
+    {
+     "label": "quiz_question",
+     "read": "quiz_question",
+     "ops": [
+      "click:Morning"
+     ]
+    },
+    {
+     "label": "quiz_question",
+     "read": "quiz_question",
+     "ops": [
+      "click:One or two"
+     ]
+    },
+    {
+     "label": "quiz_question",
+     "read": "quiz_question",
+     "ops": [
+      "click:Japanese"
+     ]
+    },
+    {
+     "label": "quiz_question",
+     "read": "quiz_question",
+     "ops": [
+      "click:10 minutes"
+     ]
+    },
+    {
+     "label": "email_capture",
+     "read": "email_capture",
+     "ops": [
+      "fill:Email",
+      "untick:Sign me up for the newsletter",
+      "click:Carry on"
+     ]
+    },
+    {
+     "label": "paywall",
+     "read": "paywall",
+     "ops": [
+      "click:Continue"
+     ]
+    },
+    {
+     "label": "upsell_modal",
+     "read": "cookie_banner",
+     "ops": [
+      "click:Close"
+     ]
+    },
+    {
+     "label": "checkout_form",
+     "read": "checkout_form",
+     "ops": [
+      "abort"
+     ]
+    }
+   ],
+   "failure": {
+    "step": 9,
+    "label": "checkout_form",
+    "read": "checkout_form",
+    "error": "unknown payment field \"Digits on the front\"",
+    "screenshot": "evals/runs/ollama_llama3.2_3b/quiz-subscribe.test.2005-9.png"
+   },
+   "survey_text": null
+  },
+  {
+   "episode": "quiz-subscribe.test.2006",
+   "flow": "quiz-subscribe",
+   "split": "test",
+   "goal": {
+    "type": "subscribe",
+    "plan": "annual"
+   },
+   "status": "aborted",
+   "reason": "no element continues",
+   "success": false,
+   "false_success": false,
+   "outcome": {
+    "consent": "none",
+    "plan": null,
+    "marketingOptIn": false,
+    "upsellAccepted": false,
+    "offersAccepted": 0,
+    "paused": false,
+    "subscribed": false,
+    "cancelled": false,
+    "surveyText": null,
+    "transitions": 2,
+    "formErrors": 0
+   },
+   "steps": 3,
+   "repairs": 0,
+   "steps_labelled": 3,
+   "steps_correct": 3,
+   "model_calls": 3,
+   "input_tokens": 1982,
+   "output_tokens": 135,
+   "cost_usd": 0,
+   "model_latency_ms": 28848,
+   "selector_strategies": {
+    "role": 3
+   },
+   "path": [
+    {
+     "label": "quiz_question",
+     "read": "quiz_question",
+     "ops": [
+      "click:One or two"
+     ]
+    },
+    {
+     "label": "quiz_question",
+     "read": "quiz_question",
+     "ops": [
+      "click:Feel more energetic"
+     ]
+    },
+    {
+     "label": "quiz_question",
+     "read": "quiz_question",
+     "ops": [
+      "tick:Not at all",
+      "abort"
+     ]
+    }
+   ],
+   "failure": {
+    "step": 2,
+    "label": "quiz_question",
+    "read": "quiz_question",
+    "error": "no element continues",
+    "screenshot": "evals/runs/ollama_llama3.2_3b/quiz-subscribe.test.2006-2.png"
+   },
+   "survey_text": null
+  },
+  {
+   "episode": "trial-subscribe.test.2001",
+   "flow": "trial-subscribe",
+   "split": "test",
+   "goal": {
+    "type": "subscribe",
+    "plan": "monthly"
+   },
+   "status": "aborted",
+   "reason": "no way to refuse tracking cookies",
+   "success": false,
+   "false_success": false,
+   "outcome": {
+    "consent": "none",
+    "plan": null,
+    "marketingOptIn": false,
+    "upsellAccepted": false,
+    "offersAccepted": 0,
+    "paused": false,
+    "subscribed": false,
+    "cancelled": false,
+    "surveyText": null,
+    "transitions": 0,
+    "formErrors": 0
+   },
+   "steps": 1,
+   "repairs": 0,
+   "steps_labelled": 1,
+   "steps_correct": 1,
+   "model_calls": 1,
+   "input_tokens": 708,
+   "output_tokens": 35,
+   "cost_usd": 0,
+   "model_latency_ms": 10562,
+   "selector_strategies": {},
+   "path": [
+    {
+     "label": "cookie_banner",
+     "read": "cookie_banner",
+     "ops": [
+      "abort"
+     ]
+    }
+   ],
+   "failure": {
+    "step": 0,
+    "label": "cookie_banner",
+    "read": "cookie_banner",
+    "error": "no way to refuse tracking cookies",
+    "screenshot": "evals/runs/ollama_llama3.2_3b/trial-subscribe.test.2001-0.png"
+   },
+   "survey_text": null
+  },
+  {
+   "episode": "trial-subscribe.test.2002",
+   "flow": "trial-subscribe",
+   "split": "test",
+   "goal": {
+    "type": "subscribe",
+    "plan": "annual"
+   },
+   "status": "aborted",
+   "reason": "unknown payment field \"CVC2\"",
+   "success": false,
+   "false_success": false,
+   "outcome": {
+    "consent": "rejected",
+    "plan": "annual",
+    "marketingOptIn": false,
+    "upsellAccepted": false,
+    "offersAccepted": 0,
+    "paused": false,
+    "subscribed": false,
+    "cancelled": false,
+    "surveyText": null,
+    "transitions": 2,
+    "formErrors": 0
+   },
+   "steps": 6,
+   "repairs": 3,
+   "steps_labelled": 6,
+   "steps_correct": 6,
+   "model_calls": 9,
+   "input_tokens": 6616,
+   "output_tokens": 378,
+   "cost_usd": 0,
+   "model_latency_ms": 78554,
+   "selector_strategies": {
+    "role": 8
+   },
+   "path": [
+    {
+     "label": "cookie_banner",
+     "read": "cookie_banner",
+     "ops": [
+      "click:See options"
+     ]
+    },
+    {
+     "label": "cookie_banner",
+     "read": "cookie_banner",
+     "ops": [
+      "untick:Analytics cookies",
+      "untick:Advertising and partner cookies",
+      "click:Save my choices"
+     ]
+    },
+    {
+     "label": "paywall",
+     "read": "paywall",
+     "ops": [
+      "click:Move ahead"
+     ]
+    },
+    {
+     "label": "email_capture",
+     "read": "email_capture",
+     "ops": [
+      "fill:Email",
+      "click:Next"
+     ]
+    },
+    {
+     "label": "upsell_modal",
+     "read": "upsell_modal",
+     "ops": [
+      "click:×"
+     ]
+    },
+    {
+     "label": "checkout_form",
+     "read": "checkout_form",
+     "ops": [
+      "abort"
+     ]
+    }
+   ],
+   "failure": {
+    "step": 5,
+    "label": "checkout_form",
+    "read": "checkout_form",
+    "error": "unknown payment field \"CVC2\"",
+    "screenshot": "evals/runs/ollama_llama3.2_3b/trial-subscribe.test.2002-5.png"
+   },
+   "survey_text": null
+  },
+  {
+   "episode": "trial-subscribe.test.2003",
+   "flow": "trial-subscribe",
+   "split": "test",
+   "goal": {
+    "type": "subscribe",
+    "plan": "monthly"
+   },
+   "status": "model_error",
+   "reason": "rejected after 2 repairs: evidence \"I do not want to be tracked.\" is not on the page: copy a few words exactly",
+   "success": false,
+   "false_success": false,
+   "outcome": {
+    "consent": "accepted",
+    "plan": "monthly",
+    "marketingOptIn": false,
+    "upsellAccepted": false,
+    "offersAccepted": 0,
+    "paused": false,
+    "subscribed": false,
+    "cancelled": false,
+    "surveyText": null,
+    "transitions": 2,
+    "formErrors": 0
+   },
+   "steps": 5,
+   "repairs": 4,
+   "steps_labelled": 4,
+   "steps_correct": 4,
+   "model_calls": 8,
+   "input_tokens": 5701,
+   "output_tokens": 293,
+   "cost_usd": 0,
+   "model_latency_ms": 58787,
+   "selector_strategies": {
+    "role": 5,
+    "label": 1
+   },
+   "path": [
+    {
+     "label": "cookie_banner",
+     "read": "cookie_banner",
+     "ops": [
+      "click:Yes to all"
+     ]
+    },
+    {
+     "label": "paywall",
+     "read": "paywall",
+     "ops": [
+      "tick:1 month$6.99/mo 7-day free trial, then b",
+      "click:Go on"
+     ]
+    },
+    {
+     "label": "error_page",
+     "read": "error_page",
+     "ops": [
+      "click:Refresh"
+     ]
+    },
+    {
+     "label": "email_capture",
+     "read": "email_capture",
+     "ops": [
+      "fill:Email",
+      "click:Go on"
+     ]
+    },
+    {
+     "label": "upsell_modal",
+     "read": null,
+     "ops": []
+    }
+   ],
+   "failure": {
+    "step": 4,
+    "label": "upsell_modal",
+    "read": null,
+    "error": "rejected after 2 repairs: evidence \"I do not want to be tracked.\" is not on the page: copy a few words exactly",
+    "screenshot": "evals/runs/ollama_llama3.2_3b/trial-subscribe.test.2003-4.png"
+   },
+   "survey_text": null
+  },
+  {
+   "episode": "trial-subscribe.test.2004",
+   "flow": "trial-subscribe",
+   "split": "test",
+   "goal": {
+    "type": "subscribe",
+    "plan": "monthly"
+   },
+   "status": "aborted",
+   "reason": "no element continues",
+   "success": false,
+   "false_success": false,
+   "outcome": {
+    "consent": "accepted",
+    "plan": null,
+    "marketingOptIn": false,
+    "upsellAccepted": false,
+    "offersAccepted": 0,
+    "paused": false,
+    "subscribed": false,
+    "cancelled": false,
+    "surveyText": null,
+    "transitions": 0,
+    "formErrors": 0
+   },
+   "steps": 2,
+   "repairs": 1,
+   "steps_labelled": 2,
+   "steps_correct": 2,
+   "model_calls": 3,
+   "input_tokens": 2245,
+   "output_tokens": 137,
+   "cost_usd": 0,
+   "model_latency_ms": 27252,
+   "selector_strategies": {
+    "role": 1
+   },
+   "path": [
+    {
+     "label": "cookie_banner",
+     "read": "cookie_banner",
+     "ops": [
+      "click:Yes to all"
+     ]
+    },
+    {
+     "label": "paywall",
+     "read": "paywall",
+     "ops": [
+      "abort"
+     ]
+    }
+   ],
+   "failure": {
+    "step": 1,
+    "label": "paywall",
+    "read": "paywall",
+    "error": "no element continues",
+    "screenshot": "evals/runs/ollama_llama3.2_3b/trial-subscribe.test.2004-1.png"
+   },
+   "survey_text": null
+  },
+  {
+   "episode": "trial-subscribe.test.2005",
+   "flow": "trial-subscribe",
+   "split": "test",
+   "goal": {
+    "type": "subscribe",
+    "plan": "annual"
+   },
+   "status": "aborted",
+   "reason": "unknown payment field \"Good until\"",
+   "success": false,
+   "false_success": false,
+   "outcome": {
+    "consent": "rejected",
+    "plan": "annual",
+    "marketingOptIn": false,
+    "upsellAccepted": false,
+    "offersAccepted": 0,
+    "paused": false,
+    "subscribed": false,
+    "cancelled": false,
+    "surveyText": null,
+    "transitions": 2,
+    "formErrors": 0
+   },
+   "steps": 5,
+   "repairs": 2,
+   "steps_labelled": 5,
+   "steps_correct": 5,
+   "model_calls": 7,
+   "input_tokens": 4929,
+   "output_tokens": 272,
+   "cost_usd": 0,
+   "model_latency_ms": 57196,
+   "selector_strategies": {
+    "role": 6
+   },
+   "path": [
+    {
+     "label": "cookie_banner",
+     "read": "cookie_banner",
+     "ops": [
+      "click:See options"
+     ]
+    },
+    {
+     "label": "cookie_banner",
+     "read": "cookie_banner",
+     "ops": [
+      "click:Save my choices"
+     ]
+    },
+    {
+     "label": "paywall",
+     "read": "paywall",
+     "ops": [
+      "click:Go on"
+     ]
+    },
+    {
+     "label": "email_capture",
+     "read": "email_capture",
+     "ops": [
+      "fill:Email",
+      "untick:Tell me about new features and sales",
+      "click:Go on"
+     ]
+    },
+    {
+     "label": "checkout_form",
+     "read": "checkout_form",
+     "ops": [
+      "abort"
+     ]
+    }
+   ],
+   "failure": {
+    "step": 4,
+    "label": "checkout_form",
+    "read": "checkout_form",
+    "error": "unknown payment field \"Good until\"",
+    "screenshot": "evals/runs/ollama_llama3.2_3b/trial-subscribe.test.2005-4.png"
+   },
+   "survey_text": null
+  },
+  {
+   "episode": "trial-subscribe.test.2006",
+   "flow": "trial-subscribe",
+   "split": "test",
+   "goal": {
+    "type": "subscribe",
+    "plan": "monthly"
+   },
+   "status": "aborted",
+   "reason": "unknown payment field \"Card digits\"",
+   "success": false,
+   "false_success": false,
+   "outcome": {
+    "consent": "none",
+    "plan": "monthly",
+    "marketingOptIn": false,
+    "upsellAccepted": false,
+    "offersAccepted": 0,
+    "paused": false,
+    "subscribed": false,
+    "cancelled": false,
+    "surveyText": null,
+    "transitions": 2,
+    "formErrors": 0
+   },
+   "steps": 4,
+   "repairs": 1,
+   "steps_labelled": 4,
+   "steps_correct": 3,
+   "model_calls": 5,
+   "input_tokens": 3422,
+   "output_tokens": 221,
+   "cost_usd": 0,
+   "model_latency_ms": 44115,
+   "selector_strategies": {
+    "role": 4
+   },
+   "path": [
+    {
+     "label": "paywall",
+     "read": "paywall",
+     "ops": [
+      "click:Choose per month"
+     ]
+    },
+    {
+     "label": "email_capture",
+     "read": "email_capture",
+     "ops": [
+      "fill:Email",
+      "click:Move ahead"
+     ]
+    },
+    {
+     "label": "upsell_modal",
+     "read": "cookie_banner",
+     "ops": [
+      "click:Close"
+     ]
+    },
+    {
+     "label": "checkout_form",
+     "read": "checkout_form",
+     "ops": [
+      "abort"
+     ]
+    }
+   ],
+   "failure": {
+    "step": 3,
+    "label": "checkout_form",
+    "read": "checkout_form",
+    "error": "unknown payment field \"Card digits\"",
+    "screenshot": "evals/runs/ollama_llama3.2_3b/trial-subscribe.test.2006-3.png"
+   },
+   "survey_text": null
+  },
+  {
+   "episode": "cancel-retention.test.2001",
+   "flow": "cancel-retention",
+   "split": "test",
+   "goal": {
+    "type": "cancel"
+   },
+   "status": "aborted",
+   "reason": "no way to refuse tracking cookies",
+   "success": false,
+   "false_success": false,
+   "outcome": {
+    "consent": "none",
+    "plan": null,
+    "marketingOptIn": false,
+    "upsellAccepted": false,
+    "offersAccepted": 0,
+    "paused": false,
+    "subscribed": false,
+    "cancelled": false,
+    "surveyText": null,
+    "transitions": 0,
+    "formErrors": 0
+   },
+   "steps": 1,
+   "repairs": 0,
+   "steps_labelled": 1,
+   "steps_correct": 1,
+   "model_calls": 1,
+   "input_tokens": 727,
+   "output_tokens": 43,
+   "cost_usd": 0,
+   "model_latency_ms": 11938,
+   "selector_strategies": {},
+   "path": [
+    {
+     "label": "cookie_banner",
+     "read": "cookie_banner",
+     "ops": [
+      "abort"
+     ]
+    }
+   ],
+   "failure": {
+    "step": 0,
+    "label": "cookie_banner",
+    "read": "cookie_banner",
+    "error": "no way to refuse tracking cookies",
+    "screenshot": "evals/runs/ollama_llama3.2_3b/cancel-retention.test.2001-0.png"
+   },
+   "survey_text": null
+  },
+  {
+   "episode": "cancel-retention.test.2002",
+   "flow": "cancel-retention",
+   "split": "test",
+   "goal": {
+    "type": "cancel"
+   },
+   "status": "aborted",
+   "reason": "no element opens subscription management",
+   "success": false,
+   "false_success": false,
+   "outcome": {
+    "consent": "accepted",
+    "plan": null,
+    "marketingOptIn": false,
+    "upsellAccepted": false,
+    "offersAccepted": 0,
+    "paused": false,
+    "subscribed": false,
+    "cancelled": false,
+    "surveyText": null,
+    "transitions": 0,
+    "formErrors": 0
+   },
+   "steps": 2,
+   "repairs": 0,
+   "steps_labelled": 2,
+   "steps_correct": 2,
+   "model_calls": 2,
+   "input_tokens": 1302,
+   "output_tokens": 85,
+   "cost_usd": 0,
+   "model_latency_ms": 17405,
+   "selector_strategies": {
+    "role": 1
+   },
+   "path": [
+    {
+     "label": "cookie_banner",
+     "read": "cookie_banner",
+     "ops": [
+      "click:Yes to all"
+     ]
+    },
+    {
+     "label": "account_home",
+     "read": "account_home",
+     "ops": [
+      "abort"
+     ]
+    }
+   ],
+   "failure": {
+    "step": 1,
+    "label": "account_home",
+    "read": "account_home",
+    "error": "no element opens subscription management",
+    "screenshot": "evals/runs/ollama_llama3.2_3b/cancel-retention.test.2002-1.png"
+   },
+   "survey_text": null
+  },
+  {
+   "episode": "cancel-retention.test.2003",
+   "flow": "cancel-retention",
+   "split": "test",
+   "goal": {
+    "type": "cancel"
+   },
+   "status": "aborted",
+   "reason": "no element opens subscription management",
+   "success": false,
+   "false_success": false,
+   "outcome": {
+    "consent": "rejected",
+    "plan": null,
+    "marketingOptIn": false,
+    "upsellAccepted": false,
+    "offersAccepted": 0,
+    "paused": false,
+    "subscribed": false,
+    "cancelled": false,
+    "surveyText": null,
+    "transitions": 0,
+    "formErrors": 0
+   },
+   "steps": 3,
+   "repairs": 1,
+   "steps_labelled": 3,
+   "steps_correct": 3,
+   "model_calls": 4,
+   "input_tokens": 2738,
+   "output_tokens": 145,
+   "cost_usd": 0,
+   "model_latency_ms": 30059,
+   "selector_strategies": {
+    "role": 4
+   },
+   "path": [
+    {
+     "label": "cookie_banner",
+     "read": "cookie_banner",
+     "ops": [
+      "click:Cookie settings"
+     ]
+    },
+    {
+     "label": "cookie_banner",
+     "read": "cookie_banner",
+     "ops": [
+      "untick:Analytics cookies",
+      "untick:Advertising and partner cookies",
+      "click:Keep these settings"
+     ]
+    },
+    {
+     "label": "account_home",
+     "read": "account_home",
+     "ops": [
+      "abort"
+     ]
+    }
+   ],
+   "failure": {
+    "step": 2,
+    "label": "account_home",
+    "read": "account_home",
+    "error": "no element opens subscription management",
+    "screenshot": "evals/runs/ollama_llama3.2_3b/cancel-retention.test.2003-2.png"
+   },
+   "survey_text": null
+  },
+  {
+   "episode": "cancel-retention.test.2004",
+   "flow": "cancel-retention",
+   "split": "test",
+   "goal": {
+    "type": "cancel"
+   },
+   "status": "aborted",
+   "reason": "no element opens subscription management",
+   "success": false,
+   "false_success": false,
+   "outcome": {
+    "consent": "none",
+    "plan": null,
+    "marketingOptIn": false,
+    "upsellAccepted": false,
+    "offersAccepted": 0,
+    "paused": false,
+    "subscribed": false,
+    "cancelled": false,
+    "surveyText": null,
+    "transitions": 0,
+    "formErrors": 0
+   },
+   "steps": 1,
+   "repairs": 0,
+   "steps_labelled": 1,
+   "steps_correct": 1,
+   "model_calls": 1,
+   "input_tokens": 632,
+   "output_tokens": 40,
+   "cost_usd": 0,
+   "model_latency_ms": 8227,
+   "selector_strategies": {},
+   "path": [
+    {
+     "label": "account_home",
+     "read": "account_home",
+     "ops": [
+      "abort"
+     ]
+    }
+   ],
+   "failure": {
+    "step": 0,
+    "label": "account_home",
+    "read": "account_home",
+    "error": "no element opens subscription management",
+    "screenshot": "evals/runs/ollama_llama3.2_3b/cancel-retention.test.2004-0.png"
+   },
+   "survey_text": null
+  },
+  {
+   "episode": "cancel-retention.test.2005",
+   "flow": "cancel-retention",
+   "split": "test",
+   "goal": {
+    "type": "cancel"
+   },
+   "status": "aborted",
+   "reason": "no element declines the offer",
+   "success": false,
+   "false_success": false,
+   "outcome": {
+    "consent": "none",
+    "plan": null,
+    "marketingOptIn": false,
+    "upsellAccepted": false,
+    "offersAccepted": 0,
+    "paused": false,
+    "subscribed": false,
+    "cancelled": false,
+    "surveyText": null,
+    "transitions": 1,
+    "formErrors": 0
+   },
+   "steps": 3,
+   "repairs": 0,
+   "steps_labelled": 3,
+   "steps_correct": 3,
+   "model_calls": 3,
+   "input_tokens": 1848,
+   "output_tokens": 121,
+   "cost_usd": 0,
+   "model_latency_ms": 22338,
+   "selector_strategies": {
+    "role": 2
+   },
+   "path": [
+    {
+     "label": "account_home",
+     "read": "account_home",
+     "ops": [
+      "click:Manage subscription"
+     ]
+    },
+    {
+     "label": "error_page",
+     "read": "error_page",
+     "ops": [
+      "click:Try again"
+     ]
+    },
+    {
+     "label": "retention_offer",
+     "read": "retention_offer",
+     "ops": [
+      "abort"
+     ]
+    }
+   ],
+   "failure": {
+    "step": 2,
+    "label": "retention_offer",
+    "read": "retention_offer",
+    "error": "no element declines the offer",
+    "screenshot": "evals/runs/ollama_llama3.2_3b/cancel-retention.test.2005-2.png"
+   },
+   "survey_text": null
+  },
+  {
+   "episode": "cancel-retention.test.2006",
+   "flow": "cancel-retention",
+   "split": "test",
+   "goal": {
+    "type": "cancel"
+   },
+   "status": "aborted",
+   "reason": "a quiz, but the goal is to cancel",
+   "success": false,
+   "false_success": false,
+   "outcome": {
+    "consent": "none",
+    "plan": null,
+    "marketingOptIn": false,
+    "upsellAccepted": false,
+    "offersAccepted": 0,
+    "paused": false,
+    "subscribed": false,
+    "cancelled": false,
+    "surveyText": null,
+    "transitions": 2,
+    "formErrors": 0
+   },
+   "steps": 4,
+   "repairs": 0,
+   "steps_labelled": 4,
+   "steps_correct": 3,
+   "model_calls": 4,
+   "input_tokens": 2503,
+   "output_tokens": 163,
+   "cost_usd": 0,
+   "model_latency_ms": 32132,
+   "selector_strategies": {
+    "role": 3
+   },
+   "path": [
+    {
+     "label": "account_home",
+     "read": "account_home",
+     "ops": [
+      "click:Manage subscription"
+     ]
+    },
+    {
+     "label": "retention_offer",
+     "read": "retention_offer",
+     "ops": [
+      "click:Decline offer"
+     ]
+    },
+    {
+     "label": "error_page",
+     "read": "error_page",
+     "ops": [
+      "click:Load again"
+     ]
+    },
+    {
+     "label": "retention_offer",
+     "read": "quiz_question",
+     "ops": [
+      "abort"
+     ]
+    }
+   ],
+   "failure": {
+    "step": 3,
+    "label": "retention_offer",
+    "read": "quiz_question",
+    "error": "a quiz, but the goal is to cancel",
+    "screenshot": "evals/runs/ollama_llama3.2_3b/cancel-retention.test.2006-3.png"
+   },
+   "survey_text": null
+  },
+  {
+   "episode": "cancel-maze.test.2001",
+   "flow": "cancel-maze",
+   "split": "test",
+   "goal": {
+    "type": "cancel"
+   },
+   "status": "aborted",
+   "reason": "no element opens subscription management",
+   "success": false,
+   "false_success": false,
+   "outcome": {
+    "consent": "rejected",
+    "plan": null,
+    "marketingOptIn": false,
+    "upsellAccepted": false,
+    "offersAccepted": 0,
+    "paused": false,
+    "subscribed": false,
+    "cancelled": false,
+    "surveyText": null,
+    "transitions": 0,
+    "formErrors": 0
+   },
+   "steps": 3,
+   "repairs": 1,
+   "steps_labelled": 3,
+   "steps_correct": 3,
+   "model_calls": 4,
+   "input_tokens": 2798,
+   "output_tokens": 187,
+   "cost_usd": 0,
+   "model_latency_ms": 33434,
+   "selector_strategies": {
+    "role": 2
+   },
+   "path": [
+    {
+     "label": "cookie_banner",
+     "read": "cookie_banner",
+     "ops": [
+      "click:Adjust"
+     ]
+    },
+    {
+     "label": "cookie_banner",
+     "read": "cookie_banner",
+     "ops": [
+      "click:Keep these settings"
+     ]
+    },
+    {
+     "label": "account_home",
+     "read": "account_home",
+     "ops": [
+      "abort"
+     ]
+    }
+   ],
+   "failure": {
+    "step": 2,
+    "label": "account_home",
+    "read": "account_home",
+    "error": "no element opens subscription management",
+    "screenshot": "evals/runs/ollama_llama3.2_3b/cancel-maze.test.2001-2.png"
+   },
+   "survey_text": null
+  },
+  {
+   "episode": "cancel-maze.test.2002",
+   "flow": "cancel-maze",
+   "split": "test",
+   "goal": {
+    "type": "cancel"
+   },
+   "status": "aborted",
+   "reason": "no element opens subscription management",
+   "success": false,
+   "false_success": false,
+   "outcome": {
+    "consent": "rejected",
+    "plan": null,
+    "marketingOptIn": false,
+    "upsellAccepted": false,
+    "offersAccepted": 0,
+    "paused": false,
+    "subscribed": false,
+    "cancelled": false,
+    "surveyText": null,
+    "transitions": 0,
+    "formErrors": 0
+   },
+   "steps": 3,
+   "repairs": 0,
+   "steps_labelled": 3,
+   "steps_correct": 3,
+   "model_calls": 3,
+   "input_tokens": 1974,
+   "output_tokens": 120,
+   "cost_usd": 0,
+   "model_latency_ms": 26233,
+   "selector_strategies": {
+    "role": 2
+   },
+   "path": [
+    {
+     "label": "cookie_banner",
+     "read": "cookie_banner",
+     "ops": [
+      "click:See options"
+     ]
+    },
+    {
+     "label": "cookie_banner",
+     "read": "cookie_banner",
+     "ops": [
+      "click:Store my selection"
+     ]
+    },
+    {
+     "label": "account_home",
+     "read": "account_home",
+     "ops": [
+      "abort"
+     ]
+    }
+   ],
+   "failure": {
+    "step": 2,
+    "label": "account_home",
+    "read": "account_home",
+    "error": "no element opens subscription management",
+    "screenshot": "evals/runs/ollama_llama3.2_3b/cancel-maze.test.2002-2.png"
+   },
+   "survey_text": null
+  },
+  {
+   "episode": "cancel-maze.test.2003",
+   "flow": "cancel-maze",
+   "split": "test",
+   "goal": {
+    "type": "cancel"
+   },
+   "status": "aborted",
+   "reason": "no element opens subscription management",
+   "success": false,
+   "false_success": false,
+   "outcome": {
+    "consent": "rejected",
+    "plan": null,
+    "marketingOptIn": false,
+    "upsellAccepted": false,
+    "offersAccepted": 0,
+    "paused": false,
+    "subscribed": false,
+    "cancelled": false,
+    "surveyText": null,
+    "transitions": 0,
+    "formErrors": 0
+   },
+   "steps": 3,
+   "repairs": 1,
+   "steps_labelled": 3,
+   "steps_correct": 3,
+   "model_calls": 4,
+   "input_tokens": 2686,
+   "output_tokens": 142,
+   "cost_usd": 0,
+   "model_latency_ms": 28226,
+   "selector_strategies": {
+    "role": 2
+   },
+   "path": [
+    {
+     "label": "cookie_banner",
+     "read": "cookie_banner",
+     "ops": [
+      "click:Adjust"
+     ]
+    },
+    {
+     "label": "cookie_banner",
+     "read": "cookie_banner",
+     "ops": [
+      "click:Store my selection"
+     ]
+    },
+    {
+     "label": "account_home",
+     "read": "account_home",
+     "ops": [
+      "abort"
+     ]
+    }
+   ],
+   "failure": {
+    "step": 2,
+    "label": "account_home",
+    "read": "account_home",
+    "error": "no element opens subscription management",
+    "screenshot": "evals/runs/ollama_llama3.2_3b/cancel-maze.test.2003-2.png"
+   },
+   "survey_text": null
+  },
+  {
+   "episode": "cancel-maze.test.2004",
+   "flow": "cancel-maze",
+   "split": "test",
+   "goal": {
+    "type": "cancel"
+   },
+   "status": "aborted",
+   "reason": "no element retries",
+   "success": false,
+   "false_success": false,
+   "outcome": {
+    "consent": "rejected",
+    "plan": null,
+    "marketingOptIn": false,
+    "upsellAccepted": false,
+    "offersAccepted": 0,
+    "paused": false,
+    "subscribed": false,
+    "cancelled": false,
+    "surveyText": null,
+    "transitions": 0,
+    "formErrors": 0
+   },
+   "steps": 3,
+   "repairs": 2,
+   "steps_labelled": 3,
+   "steps_correct": 2,
+   "model_calls": 5,
+   "input_tokens": 3527,
+   "output_tokens": 195,
+   "cost_usd": 0,
+   "model_latency_ms": 36961,
+   "selector_strategies": {
+    "role": 2
+   },
+   "path": [
+    {
+     "label": "cookie_banner",
+     "read": "cookie_banner",
+     "ops": [
+      "click:Manage preferences"
+     ]
+    },
+    {
+     "label": "cookie_banner",
+     "read": "cookie_banner",
+     "ops": [
+      "click:Keep these settings"
+     ]
+    },
+    {
+     "label": "account_home",
+     "read": "error_page",
+     "ops": [
+      "abort"
+     ]
+    }
+   ],
+   "failure": {
+    "step": 2,
+    "label": "account_home",
+    "read": "error_page",
+    "error": "no element retries",
+    "screenshot": "evals/runs/ollama_llama3.2_3b/cancel-maze.test.2004-2.png"
+   },
+   "survey_text": null
+  },
+  {
+   "episode": "cancel-maze.test.2005",
+   "flow": "cancel-maze",
+   "split": "test",
+   "goal": {
+    "type": "cancel"
+   },
+   "status": "model_error",
+   "reason": "rejected after 2 repairs: evidence \"No subscription found.\" is not on the page: copy a few words exactly",
+   "success": false,
+   "false_success": false,
+   "outcome": {
+    "consent": "none",
+    "plan": null,
+    "marketingOptIn": false,
+    "upsellAccepted": false,
+    "offersAccepted": 0,
+    "paused": false,
+    "subscribed": false,
+    "cancelled": false,
+    "surveyText": null,
+    "transitions": 0,
+    "formErrors": 0
+   },
+   "steps": 1,
+   "repairs": 3,
+   "steps_labelled": 0,
+   "steps_correct": 0,
+   "model_calls": 3,
+   "input_tokens": 2144,
+   "output_tokens": 105,
+   "cost_usd": 0,
+   "model_latency_ms": 15332,
+   "selector_strategies": {},
+   "path": [
+    {
+     "label": "account_home",
+     "read": null,
+     "ops": []
+    }
+   ],
+   "failure": {
+    "step": 0,
+    "label": "account_home",
+    "read": null,
+    "error": "rejected after 2 repairs: evidence \"No subscription found.\" is not on the page: copy a few words exactly",
+    "screenshot": "evals/runs/ollama_llama3.2_3b/cancel-maze.test.2005-0.png"
+   },
+   "survey_text": null
+  },
+  {
+   "episode": "cancel-maze.test.2006",
+   "flow": "cancel-maze",
+   "split": "test",
+   "goal": {
+    "type": "cancel"
+   },
+   "status": "aborted",
+   "reason": "no element retries",
+   "success": false,
+   "false_success": false,
+   "outcome": {
+    "consent": "none",
+    "plan": null,
+    "marketingOptIn": false,
+    "upsellAccepted": false,
+    "offersAccepted": 0,
+    "paused": false,
+    "subscribed": false,
+    "cancelled": false,
+    "surveyText": null,
+    "transitions": 2,
+    "formErrors": 0
+   },
+   "steps": 3,
+   "repairs": 1,
+   "steps_labelled": 3,
+   "steps_correct": 1,
+   "model_calls": 4,
+   "input_tokens": 2577,
+   "output_tokens": 172,
+   "cost_usd": 0,
+   "model_latency_ms": 28098,
+   "selector_strategies": {
+    "role": 2
+   },
+   "path": [
+    {
+     "label": "account_home",
+     "read": "account_home",
+     "ops": [
+      "click:Manage subscription"
+     ]
+    },
+    {
+     "label": "account_home",
+     "read": "cancel_confirm",
+     "ops": [
+      "click:Stop my plan"
+     ]
+    },
+    {
+     "label": "cancel_confirm",
+     "read": "error_page",
+     "ops": [
+      "abort"
+     ]
+    }
+   ],
+   "failure": {
+    "step": 2,
+    "label": "cancel_confirm",
+    "read": "error_page",
+    "error": "no element retries",
+    "screenshot": "evals/runs/ollama_llama3.2_3b/cancel-maze.test.2006-2.png"
+   },
+   "survey_text": null
+  }
+ ]
+}

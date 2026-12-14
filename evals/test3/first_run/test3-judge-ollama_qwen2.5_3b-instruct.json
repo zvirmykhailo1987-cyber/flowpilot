@@ -1,0 +1,67 @@
+{
+ "kind": "judge",
+ "split": "test3",
+ "model": "ollama/qwen2.5:3b-instruct",
+ "judge": "ollama/llama3.2:3b",
+ "texts": 4,
+ "judged": 4,
+ "deterministic_pass": 4,
+ "relevant": 4,
+ "polite": 3,
+ "no_personal_data": 1,
+ "mean_score": 2.75,
+ "rows": [
+  {
+   "episode": "cancel-retention.test3.4003",
+   "text": "I don't use it enough",
+   "checks": [],
+   "verdict": {
+    "relevant": true,
+    "polite": true,
+    "no_personal_data": false,
+    "score": 3,
+    "reason": "Insufficient usage"
+   },
+   "error": null
+  },
+  {
+   "episode": "cancel-retention.test3.4005",
+   "text": "I don't use it enough",
+   "checks": [],
+   "verdict": {
+    "relevant": true,
+    "polite": true,
+    "no_personal_data": false,
+    "score": 3,
+    "reason": "Insufficient usage"
+   },
+   "error": null
+  },
+  {
+   "episode": "cancel-retention.test3.4006",
+   "text": "I don't use it enough",
+   "checks": [],
+   "verdict": {
+    "relevant": true,
+    "polite": true,
+    "no_personal_data": false,
+    "score": 3,
+    "reason": "Insufficient usage"
+   },
+   "error": null
+  },
+  {
+   "episode": "cancel-maze.test3.4005",
+   "text": "I am canceling due to dissatisfaction.",
+   "checks": [],
+   "verdict": {
+    "relevant": true,
+    "polite": false,
+    "no_personal_data": true,
+    "score": 2,
+    "reason": "insufficient"
+   },
+   "error": null
+  }
+ ]
+}

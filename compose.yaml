@@ -1,0 +1,82 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Mykhailo Zvir
+#
+# Everything flowpilot runs on, self-hosted and free. Bound to 127.0.0.1 only.
+#   docker compose up -d db ollama           # what the evals and tests need
+#   docker compose --profile queue up -d     # + Hatchet (durable queue for apps/worker)
+#   docker compose --profile traces up -d    # + Langfuse (traces and scores of the eval runs)
+name: flowpilot
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: flowpilot
+      POSTGRES_PASSWORD: flowpilot-local
+      POSTGRES_DB: flowpilot
+    ports: ["127.0.0.1:5472:5432"]
+    volumes: [db:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "flowpilot", "-d", "flowpilot"]
+      interval: 2s
+      retries: 30
+
+  ollama:
+    image: ollama/ollama:latest
+    ports: ["127.0.0.1:11435:11434"]
+    volumes: [ollama:/root/.ollama]
+    # pull once: docker compose exec ollama ollama pull qwen2.5:3b-instruct && docker compose exec ollama ollama pull llama3.2:3b
+
+  hatchet:
+    profiles: [queue]
+    image: ghcr.io/hatchet-dev/hatchet/hatchet-lite:latest
+    depends_on:
+      hatchet-db: { condition: service_healthy }
+    environment:
+      DATABASE_URL: postgresql://hatchet:hatchet-local@hatchet-db:5432/hatchet?sslmode=disable
+      SERVER_AUTH_COOKIE_DOMAIN: localhost
+      SERVER_AUTH_COOKIE_INSECURE: "t"
+      SERVER_GRPC_BIND_ADDRESS: 0.0.0.0
+      SERVER_GRPC_INSECURE: "t"
+      SERVER_GRPC_BROADCAST_ADDRESS: localhost:7077
+      SERVER_GRPC_PORT: "7077"
+      SERVER_URL: http://localhost:8888
+      SERVER_AUTH_SET_EMAIL_VERIFIED: "t"
+      SERVER_DEFAULT_ENGINE_VERSION: V1
+    ports: ["127.0.0.1:8888:8888", "127.0.0.1:7077:7077"]
+    volumes: [hatchet-config:/config]
+
+  hatchet-db:
+    profiles: [queue]
+    image: postgres:17-alpine
+    environment: { POSTGRES_USER: hatchet, POSTGRES_PASSWORD: hatchet-local, POSTGRES_DB: hatchet }
+    volumes: [hatchet-db:/var/lib/postgresql/data]
+    healthcheck: { test: ["CMD", "pg_isready", "-U", "hatchet"], interval: 2s, retries: 30 }
+
+  langfuse:
+    profiles: [traces]
+    image: langfuse/langfuse:2
+    depends_on:
+      langfuse-db: { condition: service_healthy }
+    environment:
+      DATABASE_URL: postgresql://langfuse:langfuse-local@langfuse-db:5432/langfuse
+      NEXTAUTH_URL: http://localhost:3300
+      NEXTAUTH_SECRET: change-me-local-only
+      SALT: change-me-local-only
+      TELEMETRY_ENABLED: "false"
+      LANGFUSE_INIT_ORG_ID: flowpilot
+      LANGFUSE_INIT_PROJECT_ID: flowpilot
+      LANGFUSE_INIT_PROJECT_PUBLIC_KEY: pk-lf-local
+      LANGFUSE_INIT_PROJECT_SECRET_KEY: sk-lf-local
+      LANGFUSE_INIT_USER_EMAIL: dev@flowpilot.test
+      LANGFUSE_INIT_USER_PASSWORD: flowpilot-local
+    ports: ["127.0.0.1:3300:3000"]
+
+  langfuse-db:
+    profiles: [traces]
+    image: postgres:17-alpine
+    environment: { POSTGRES_USER: langfuse, POSTGRES_PASSWORD: langfuse-local, POSTGRES_DB: langfuse }
+    volumes: [langfuse-db:/var/lib/postgresql/data]
+    healthcheck: { test: ["CMD", "pg_isready", "-U", "langfuse"], interval: 2s, retries: 30 }
+
+volumes: { db: {}, ollama: {}, hatchet-config: {}, hatchet-db: {}, langfuse-db: {} }

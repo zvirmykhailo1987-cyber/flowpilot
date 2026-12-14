@@ -1,0 +1,54 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Mykhailo Zvir
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      FLOWPILOT_REPLAY_ONLY: "1"  # CI never calls a model: every answer comes from evals/cassettes
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - name: Types
+        run: pnpm typecheck
+      - name: Unit and integration tests (Postgres in-process via PGlite)
+        run: pnpm test
+      - name: The frozen flow is the code in the tree (prompt + schema + policy + guard)
+        run: pnpm flow:hash --check
+      - name: Synthetic sites must give the committed screen corpora byte for byte
+        run: pnpm eval corpus --split train --check && pnpm eval corpus --split heldout --check && pnpm eval corpus --split test --check && pnpm eval corpus --split test2 --check && pnpm eval corpus --split test3 --check && pnpm eval corpus --split test4 --check
+      - name: End to end in a headless browser
+        run: pnpm e2e
+      - name: The whole path on a real Postgres (API -> outbox -> dispatcher -> worker -> API)
+        run: |
+          docker compose up -d --wait db
+          pnpm live-check
+      - name: Load and hostile input on the API (no 5xx, one run and one outbox message per accepted write)
+        run: DATABASE_URL=postgres://flowpilot:flowpilot-local@127.0.0.1:5472/flowpilot pnpm load-check
+      - name: Evals must match the committed results (models replayed from cassettes)
+        run: pnpm eval verify
+      - name: Every frozen first run (held-out, test v1, v2, v3) is the one that was frozen
+        run: (cd evals/heldout/first_run && sha256sum -c FIRST_RUN.sha256) && (cd evals/test/first_run && sha256sum -c FIRST_RUN.sha256) && (cd evals/test2/first_run && sha256sum -c FIRST_RUN.sha256) && (cd evals/test3/first_run && sha256sum -c FIRST_RUN.sha256) && (cd evals/test4/first_run && sha256sum -c FIRST_RUN.sha256)
+      - name: Release gate (the production agent must win the test v4 benchmark)
+        run: pnpm gate
+      - name: Dashboard builds from the results
+        run: pnpm --filter @flowpilot/dashboard build
+      - name: Workers bundle builds
+        run: pnpm --filter @flowpilot/api build:worker
+      - name: Security
+        run: pnpm audit --prod --audit-level high
+      - name: Mutation check (every injected bug must break the test it names)
+        run: pnpm mutation

@@ -1,0 +1,24 @@
+{
+  "name": "@flowpilot/evals",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "e2e": "playwright test -c e2e/playwright.config.ts"
+  },
+  "dependencies": {
+    "@flowpilot/llm": "workspace:*",
+    "@flowpilot/runner": "workspace:*",
+    "@flowpilot/target-sites": "workspace:*",
+    "@hono/node-server": "^2.1.11",
+    "playwright": "1.65.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2"
+  }
+}

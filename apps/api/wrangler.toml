@@ -1,0 +1,14 @@
+# Cloudflare Workers build of the API. Not deployed from this repository: `pnpm --filter @flowpilot/api build:worker`
+# only bundles it (dry run). Deploying needs a Cloudflare account (the free plan is enough) and a Hyperdrive config
+# pointing at the Postgres of the runs.
+name = "flowpilot-api"
+main = "src/worker.ts"
+compatibility_date = "2026-11-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+FLOWPILOT_ARMS = '[{"name":"A","model":"rules","weight":1}]'
+
+# [[hyperdrive]]
+# binding = "HYPERDRIVE"
+# id = "<your hyperdrive id>"

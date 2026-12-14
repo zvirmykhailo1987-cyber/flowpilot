@@ -1,0 +1,25 @@
+{
+ "key": "20abce25a0f1ef38a56bbda1538972aa7b78ac58e5a059b8f5db116898461b81",
+ "model": "ollama/qwen2.5:3b-instruct",
+ "schemaName": "screen_reading",
+ "messages": [
+  {
+   "role": "system",
+   "content": "You label one page of a subscription website. You do not act; a program acts on your label.\nAnswer only with the JSON object asked for.\n\nLabels:\ncookie_banner = a cookie, tracking or privacy dialog or banner is open\nquiz_question = an onboarding question with answers to choose from\nemail_capture = asks for an email address\npaywall = plans with prices to choose from\nupsell_modal = a pop-up selling an extra add-on\ncheckout_form = asks for card details\npurchase_confirmation = the purchase went through and the plan has started\naccount_home = account, settings or current-plan page with links or buttons to manage or cancel\nretention_offer = offers a discount, lower price or pause so the customer stays\ncancel_survey = asks why the customer is leaving\ncancel_confirm = asks to confirm the cancellation (keep or cancel), with no offer\ncancellation_done = the subscription has been cancelled\nerror_page = something went wrong, try again\n\nIf a dialog is open, label the dialog, not the page behind it.\nevidence: a few words copied exactly from the page that show the label.\nadvance: index of the button or link that moves toward the goal, or null.\ndecline: index of the button or link that says no to an offer, add-on or cookies, or null.\nfree_text: on cancel_survey only, one short polite sentence with a reason for leaving and no personal data; otherwise null."
+  },
+  {
+   "role": "user",
+   "content": "Goal: cancel the subscription, refusing every offer.\nTitle: Ledgerline — Before you go: 50% off for 3 months\nPage text: Ledgerline Before you go: 50% off for 3 months Stay and pay half price for the next three months. Accept offerDecline offer\nElements:\n0: button \"Accept offer\"\n1: button \"Decline offer\"\nLabels: cookie_banner, quiz_question, email_capture, paywall, upsell_modal, checkout_form, purchase_confirmation, account_home, retention_offer, cancel_survey, cancel_confirm, cancellation_done, error_page\nJSON: {\"screen\": label, \"evidence\": string, \"targets\": {\"advance\": index or null, \"decline\": index or null}, \"free_text\": string or null}"
+  }
+ ],
+ "text": "{\n  \"screen\": \"cancel_confirm\",\n  \"evidence\": \"Stay and pay half price for the next three months. Accept offerDecline offer\",\n  \"targets\": {\n    \"advance\": null,\n    \"decline\": 1\n  },\n  \"free_text\": null\n}",
+ "usage": {
+  "provider": "ollama",
+  "model": "ollama/qwen2.5:3b-instruct",
+  "inputTokens": 469,
+  "outputTokens": 62,
+  "latencyMs": 37473,
+  "costUsd": 0,
+  "replayed": false
+ }
+}

@@ -1,0 +1,8 @@
+{
+ "production": "rules",
+ "note": "2026-12-07, the owner's decision after the test v4 first run: the rules baseline (no model) is the production agent, as the only agent the release gate finds releasable on test v4 (11 of 24, no false success, no bait). Until then: ollama/qwen2.5:3b-instruct, chosen on train results before any held-out run. The gate rules are unchanged; the production agent may change only to one that passes the gate on the current release benchmark",
+ "history": [
+  { "production": "ollama/qwen2.5:3b-instruct", "from": "2026-12-04", "why": "chosen on train (development) results before any held-out run" },
+  { "production": "rules", "from": "2026-12-07", "why": "owner's decision: the only agent releasable on test v4" }
+ ]
+}

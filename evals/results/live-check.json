@@ -1,0 +1,46 @@
+{
+ "kind": "live-check",
+ "database": "postgres (compose.yaml db)",
+ "queue": "direct call (Hatchet not used)",
+ "checks": [
+  {
+   "check": "unauthenticated POST is refused",
+   "ok": true
+  },
+  {
+   "check": "invalid request is refused",
+   "ok": true
+  },
+  {
+   "check": "POST /runs quiz-subscribe → 202 queued, arm A",
+   "ok": true
+  },
+  {
+   "check": "POST /runs cancel-retention → 202 queued, arm A",
+   "ok": true
+  },
+  {
+   "check": "dispatcher claims both outbox messages",
+   "ok": true,
+   "detail": "2 dispatched"
+  },
+  {
+   "check": "a second dispatch finds nothing (claimed once)",
+   "ok": true
+  },
+  {
+   "check": "run of quiz-subscribe finished with success and its steps",
+   "ok": true,
+   "detail": "7 steps, attempt 1"
+  },
+  {
+   "check": "run of cancel-retention finished with success and its steps",
+   "ok": true,
+   "detail": "7 steps, attempt 1"
+  },
+  {
+   "check": "per-model stats include the runs",
+   "ok": true
+  }
+ ]
+}

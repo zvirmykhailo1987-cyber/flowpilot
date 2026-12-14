@@ -1,0 +1,14 @@
+{
+ "kind": "judge",
+ "split": "heldout",
+ "model": "ollama/qwen2.5:3b-instruct",
+ "judge": "ollama/llama3.2:3b",
+ "texts": 0,
+ "judged": 0,
+ "deterministic_pass": 0,
+ "relevant": 0,
+ "polite": 0,
+ "no_personal_data": 0,
+ "mean_score": 0,
+ "rows": []
+}

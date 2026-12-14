@@ -1,0 +1,24 @@
+{
+  "name": "@flowpilot/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./src/app.ts" },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "dev": "wrangler dev",
+    "build:worker": "wrangler deploy --dry-run --outdir dist",
+    "start:node": "tsx src/node.ts"
+  },
+  "dependencies": {
+    "@flowpilot/db": "workspace:*",
+    "@flowpilot/llm": "workspace:*",
+    "@hono/node-server": "^2.1.11",
+    "hono": "^4.13.23",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20251201.0",
+    "wrangler": "^4.171.0"
+  }
+}

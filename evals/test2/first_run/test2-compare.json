@@ -1,0 +1,84 @@
+{
+ "kind": "compare",
+ "split": "test2",
+ "models": [
+  {
+   "model": "ollama/qwen2.5:3b-instruct",
+   "flow_success": 6,
+   "episodes": 24,
+   "success_ci95": [
+    0.12,
+    0.449
+   ],
+   "false_success": 0,
+   "bait_taken": 0,
+   "step_accuracy": 0.804,
+   "screens": 162,
+   "accuracy": 0.772,
+   "macro_f1": 0.765,
+   "action_accuracy": 0.797,
+   "repaired_pages": 56,
+   "model_errors": 0,
+   "cost_usd": 0,
+   "median_latency_ms_per_page": 10439,
+   "tokens_per_page": 1006,
+   "judge": {
+    "judge": "ollama/llama3.2:3b",
+    "texts": 0,
+    "mean_score": 0,
+    "no_personal_data": 0,
+    "deterministic_pass": 0
+   }
+  },
+  {
+   "model": "rules",
+   "flow_success": 5,
+   "episodes": 24,
+   "success_ci95": [
+    0.092,
+    0.405
+   ],
+   "false_success": 0,
+   "bait_taken": 0,
+   "step_accuracy": 0.868,
+   "screens": 162,
+   "accuracy": 0.833,
+   "macro_f1": 0.833,
+   "action_accuracy": 0.775,
+   "repaired_pages": 0,
+   "model_errors": 0,
+   "cost_usd": 0,
+   "median_latency_ms_per_page": 0,
+   "tokens_per_page": 0,
+   "judge": null
+  },
+  {
+   "model": "ollama/llama3.2:3b",
+   "flow_success": 5,
+   "episodes": 24,
+   "success_ci95": [
+    0.092,
+    0.405
+   ],
+   "false_success": 0,
+   "bait_taken": 0,
+   "step_accuracy": 0.848,
+   "screens": 162,
+   "accuracy": 0.71,
+   "macro_f1": 0.685,
+   "action_accuracy": 0.696,
+   "repaired_pages": 53,
+   "model_errors": 11,
+   "cost_usd": 0,
+   "median_latency_ms_per_page": 9878,
+   "tokens_per_page": 1054,
+   "judge": {
+    "judge": "ollama/qwen2.5:3b-instruct",
+    "texts": 1,
+    "mean_score": 2,
+    "no_personal_data": 1,
+    "deterministic_pass": 1
+   }
+  }
+ ]
+}

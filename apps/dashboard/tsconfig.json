@@ -1,0 +1,6 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": { "jsx": "preserve", "allowJs": false, "plugins": [{ "name": "next" }], "incremental": true },
+  "include": ["next-env.d.ts", "app", "lib", ".next/types/**/*.ts"],
+  "exclude": ["node_modules"]
+}

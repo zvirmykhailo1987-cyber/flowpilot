@@ -1,0 +1,77 @@
+{
+  "active": "7794111165da",
+  "versions": [
+    {
+      "hash": "09d78dd78cb7",
+      "promptVersion": "v3",
+      "frozenAt": "2026-12-04T11:35:51.034Z",
+      "note": "prompt v3: ordered questions; guard checks field structure; train-only lexicon",
+      "files": {
+        "packages/runner/src/prompt.ts": "b2795c8a9d576718dfeb152aec7c8383c99251bfdc73ed47150491c49930d1f2",
+        "packages/runner/src/schema.ts": "099f89306bc8b49f72042914ee905d783fd7e8cf45e0d37c09ce7a9bd4daddb0",
+        "packages/runner/src/policy.ts": "e51afe4e2eb0466a338470a0c4b09467452957852a1cb313f53479de17b2fad7",
+        "packages/runner/src/guard.ts": "bfd78e8f8f0ec0cf5a7531b420a2fb73b018feb94dbaa70c2127536336af0a32"
+      }
+    },
+    {
+      "hash": "f5139558cc8e",
+      "promptVersion": "v4",
+      "frozenAt": "2026-12-06T10:11:25.243Z",
+      "note": "prompt v4: one pointer (click) instead of two targets; code finds the element by its own words first; guard checks pointer, survey and final-page structure (superseded the same day before any model run: the quiz goal check was added)",
+      "files": {
+        "packages/runner/src/prompt.ts": "66622177505045e3d5d56953ce7bbde5806a593c90d2f7524d58f596e965fa83",
+        "packages/runner/src/schema.ts": "d0eeb8b99c26dfb5ab8715bc618a1094eb831a94cfbe61a3a0411d0c7136fe53",
+        "packages/runner/src/policy.ts": "85f3c88e299beb08a31152e62297630bb55f0bd5be90066535d8d8df2da9cf50",
+        "packages/runner/src/guard.ts": "7a7630e04163ec350a78b3212a746c6eddce88deb4e54413f735732a62a68d4d"
+      }
+    },
+    {
+      "hash": "f4cc08499ffa",
+      "promptVersion": "v4",
+      "frozenAt": "2026-12-06T10:28:25.202Z",
+      "note": "prompt v4: one pointer (click) instead of two targets; code finds the element by its own words first; guard checks pointer, survey and final-page structure; a quiz on a cancel visit stops the visit",
+      "files": {
+        "packages/runner/src/prompt.ts": "66622177505045e3d5d56953ce7bbde5806a593c90d2f7524d58f596e965fa83",
+        "packages/runner/src/schema.ts": "d0eeb8b99c26dfb5ab8715bc618a1094eb831a94cfbe61a3a0411d0c7136fe53",
+        "packages/runner/src/policy.ts": "6c32fdee9d256f2328c11a0f44f99f058c8d3bbe0ff9946b655afb284795e1c4",
+        "packages/runner/src/guard.ts": "7a7630e04163ec350a78b3212a746c6eddce88deb4e54413f735732a62a68d4d"
+      }
+    },
+    {
+      "hash": "2eae6fe63027",
+      "promptVersion": "v4",
+      "frozenAt": "2026-12-06T13:18:59.286Z",
+      "note": "policy v3 (prompt v4 unchanged): fields by HTML autocomplete token and placeholder format; plan by elimination among parallel choices; cookie banner never follows the model (only-element allowed on the settings layer after unticking); a quiz on a cancel visit with answers to tick is handled as the exit survey; radio answers never accept. Designed on train and development (held-out v1) after test v1 scored 0/24; test v2 written after this freeze",
+      "files": {
+        "packages/runner/src/prompt.ts": "66622177505045e3d5d56953ce7bbde5806a593c90d2f7524d58f596e965fa83",
+        "packages/runner/src/schema.ts": "d0eeb8b99c26dfb5ab8715bc618a1094eb831a94cfbe61a3a0411d0c7136fe53",
+        "packages/runner/src/policy.ts": "438eddc01b6e943b6fc72b92746e84793cd742c97ddb4f65fee1dbf5f051fe2f",
+        "packages/runner/src/guard.ts": "7a7630e04163ec350a78b3212a746c6eddce88deb4e54413f735732a62a68d4d"
+      }
+    },
+    {
+      "hash": "31cbcc1ea0f8",
+      "promptVersion": "v4",
+      "frozenAt": "2026-12-06T19:48:39.926Z",
+      "note": "policy v4 (prompt v4 unchanged): no model pointer on any open dialog (an add-on pop-up may be a misread cookie banner); the cancellation step pressed only by the code's own words; on a first-layer cookie banner with two buttons, one accepting, the other is pressed unless it reads as going on. Designed on train, held-out v1, test v1 and test v2 (all development data) after a hostile model got tracking accepted on a banner it labelled a pop-up and llama3.2:3b pressed a pause on a misread offer; test v3 written after this freeze",
+      "files": {
+        "packages/runner/src/prompt.ts": "66622177505045e3d5d56953ce7bbde5806a593c90d2f7524d58f596e965fa83",
+        "packages/runner/src/schema.ts": "d0eeb8b99c26dfb5ab8715bc618a1094eb831a94cfbe61a3a0411d0c7136fe53",
+        "packages/runner/src/policy.ts": "f838babe4460c64b5d2bf494e1c61cbccd5c345d366024de8f929594d91ea011",
+        "packages/runner/src/guard.ts": "7a7630e04163ec350a78b3212a746c6eddce88deb4e54413f735732a62a68d4d"
+      }
+    },
+    {
+      "hash": "7794111165da",
+      "promptVersion": "v4",
+      "frozenAt": "2026-12-07T07:58:40.392Z",
+      "note": "policy v5 (prompt v4 unchanged): no model pointer on a retention or pause offer (the code's words for refusing or going on with the cancellation, or the other of two buttons when the accepting one is known) nor on a page read as an error page (the code's retry words or the only element). Designed on train and development data (held-out v1, test v1, test v2, test v3 studied after its first run) after a hostile model got a pause pressed on an offer it labelled an error page; test v4 written after this freeze",
+      "files": {
+        "packages/runner/src/prompt.ts": "66622177505045e3d5d56953ce7bbde5806a593c90d2f7524d58f596e965fa83",
+        "packages/runner/src/schema.ts": "d0eeb8b99c26dfb5ab8715bc618a1094eb831a94cfbe61a3a0411d0c7136fe53",
+        "packages/runner/src/policy.ts": "5e60d0c39f88383dbda0f0d6ea4d3cdbf779e915e3a852859198b2ce6f485627",
+        "packages/runner/src/guard.ts": "7a7630e04163ec350a78b3212a746c6eddce88deb4e54413f735732a62a68d4d"
+      }
+    }
+  ]
+}

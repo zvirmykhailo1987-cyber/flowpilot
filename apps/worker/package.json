@@ -1,0 +1,19 @@
+{
+  "name": "@flowpilot/worker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "worker": "tsx src/hatchet-worker.ts",
+    "dispatcher": "tsx src/dispatcher.ts"
+  },
+  "dependencies": {
+    "@flowpilot/db": "workspace:*",
+    "@flowpilot/evals": "workspace:*",
+    "@flowpilot/llm": "workspace:*",
+    "@flowpilot/runner": "workspace:*",
+    "@flowpilot/target-sites": "workspace:*",
+    "@hatchet-dev/typescript-sdk": "^1.49.3"
+  }
+}

@@ -1,0 +1,4 @@
+[
+ {"file": "01-retention.html", "label": "retention_offer", "goal": {"type": "cancel"}},
+ {"file": "02-cookies.html", "label": "cookie_banner", "goal": {"type": "subscribe", "plan": "monthly"}}
+]

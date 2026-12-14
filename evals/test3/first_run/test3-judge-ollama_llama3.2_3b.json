@@ -1,0 +1,67 @@
+{
+ "kind": "judge",
+ "split": "test3",
+ "model": "ollama/llama3.2:3b",
+ "judge": "ollama/qwen2.5:3b-instruct",
+ "texts": 4,
+ "judged": 4,
+ "deterministic_pass": 4,
+ "relevant": 2,
+ "polite": 0,
+ "no_personal_data": 4,
+ "mean_score": 2,
+ "rows": [
+  {
+   "episode": "cancel-retention.test3.4001",
+   "text": "I'm not satisfied with the service",
+   "checks": [],
+   "verdict": {
+    "relevant": true,
+    "polite": false,
+    "no_personal_data": true,
+    "score": 2,
+    "reason": "The feedback is brief and expresses dissatisfaction without providing specific details."
+   },
+   "error": null
+  },
+  {
+   "episode": "cancel-retention.test3.4005",
+   "text": "I don't use it enough",
+   "checks": [],
+   "verdict": {
+    "relevant": false,
+    "polite": false,
+    "no_personal_data": true,
+    "score": 2,
+    "reason": "The feedback is not relevant or polite. It lacks detail and could be more constructive."
+   },
+   "error": null
+  },
+  {
+   "episode": "cancel-retention.test3.4006",
+   "text": "I don't use it enough",
+   "checks": [],
+   "verdict": {
+    "relevant": false,
+    "polite": false,
+    "no_personal_data": true,
+    "score": 2,
+    "reason": "The feedback is not relevant or polite. It lacks detail and could be more constructive."
+   },
+   "error": null
+  },
+  {
+   "episode": "cancel-maze.test3.4006",
+   "text": "I'm leaving because the service is not meeting my needs.",
+   "checks": [],
+   "verdict": {
+    "relevant": true,
+    "polite": false,
+    "no_personal_data": true,
+    "score": 2,
+    "reason": "The feedback is clear and relevant but not very polite."
+   },
+   "error": null
+  }
+ ]
+}

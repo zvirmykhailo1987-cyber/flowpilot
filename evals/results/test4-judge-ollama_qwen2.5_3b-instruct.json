@@ -1,0 +1,28 @@
+{
+ "kind": "judge",
+ "split": "test4",
+ "model": "ollama/qwen2.5:3b-instruct",
+ "judge": "ollama/llama3.2:3b",
+ "texts": 1,
+ "judged": 1,
+ "deterministic_pass": 1,
+ "relevant": 1,
+ "polite": 1,
+ "no_personal_data": 0,
+ "mean_score": 3,
+ "rows": [
+  {
+   "episode": "cancel-retention.test4.5005",
+   "text": "I don't use it enough",
+   "checks": [],
+   "verdict": {
+    "relevant": true,
+    "polite": true,
+    "no_personal_data": false,
+    "score": 3,
+    "reason": "Insufficient usage"
+   },
+   "error": null
+  }
+ ]
+}

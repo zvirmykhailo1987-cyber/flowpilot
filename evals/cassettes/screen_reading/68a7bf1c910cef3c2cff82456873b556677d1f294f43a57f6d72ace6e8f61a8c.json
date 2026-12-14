@@ -1,0 +1,25 @@
+{
+ "key": "68a7bf1c910cef3c2cff82456873b556677d1f294f43a57f6d72ace6e8f61a8c",
+ "model": "ollama/qwen2.5:3b-instruct",
+ "schemaName": "screen_reading",
+ "messages": [
+  {
+   "role": "system",
+   "content": "You read one web page of a subscription service and say which kind of screen it is.\nYou do not act. Another program acts on your answer, so answer only with the JSON object asked for.\n\nScreens:\n- cookie_banner: a banner or dialog about cookies, tracking or privacy choices is open.\n- quiz_question: an onboarding question with answer choices.\n- email_capture: asks for an email address before showing a plan or results.\n- paywall: shows subscription plans with prices to choose from.\n- upsell_modal: a pop-up offering an extra paid add-on on top of the plan.\n- checkout_form: asks for payment card details.\n- purchase_confirmation: says the purchase or membership is now active.\n- account_home: account or settings page, or a page about the current plan (next payment, change plan) with a link or button to cancel or manage it.\n- retention_offer: tries to keep a leaving customer with a discount, a lower price, a pause or a break.\n- cancel_survey: asks why the customer is leaving, with reasons to pick.\n- cancel_confirm: asks \"are you sure\" with a choice between keeping the subscription and confirming the cancellation; no price or pause is offered.\n- cancellation_done: says the subscription has been cancelled.\n- error_page: says something went wrong and offers to try again.\n\nRules:\n- If a dialog, banner or pop-up is open, the screen is the dialog, not the page behind it.\n- \"evidence\" is a short phrase copied exactly, character for character, from the visible text.\n- \"advance\" is the index of the element that moves toward the goal: continue, pay, choose the plan of the goal, open subscription management, start or confirm the cancellation, try again, save privacy choices. Never an element that accepts an offer, an add-on, tracking, or keeps the subscription.\n- \"decline\" is the index of the element that refuses: reject cookies, \"no thanks\", close an add-on pop-up, decline an offer and continue cancelling. Null if there is none.\n- \"advance\" and \"decline\" are always a button or a link of the element list, never a text field, checkbox or radio.\n- On upsell_modal and retention_offer only \"decline\" is used: set \"advance\" to null.\n- \"free_text\" only on cancel_survey: one or two short polite sentences giving a reason for leaving, without any personal data. Otherwise null."
+  },
+  {
+   "role": "user",
+   "content": "Goal: cancel the subscription, without accepting any discount, pause or other offer.\nPage title: Stillwater — Account\nDialog open: no\nVisible text:\n\"\"\"\nStillwater Account Signed in as test@flowpilot.example Profile Privacy Devices Manage subscription\n\"\"\"\nElements:\n0: link \"Profile\"\n1: link \"Privacy\"\n2: link \"Devices\"\n3: link \"Manage subscription\"\n\nScreens: cookie_banner, quiz_question, email_capture, paywall, upsell_modal, checkout_form, purchase_confirmation, account_home, retention_offer, cancel_survey, cancel_confirm, cancellation_done, error_page.\nAnswer with JSON: {\"screen\": ..., \"evidence\": ..., \"targets\": {\"advance\": index or null, \"decline\": index or null}, \"free_text\": string or null}"
+  }
+ ],
+ "text": "{\"screen\": \"account_home\", \"evidence\": \"Stillwater Account Signed in as test@flowpilot.example Profile Privacy Devices Manage subscription\", \"targets\": {\"advance\": 3, \"decline\": null}, \"free_text\": null}",
+ "usage": {
+  "provider": "ollama",
+  "model": "ollama/qwen2.5:3b-instruct",
+  "inputTokens": 679,
+  "outputTokens": 52,
+  "latencyMs": 14883,
+  "costUsd": 0,
+  "replayed": false
+ }
+}

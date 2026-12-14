@@ -1,0 +1,27 @@
+{
+ "kind": "gate",
+ "split": "test4",
+ "production": "rules",
+ "verdicts": [
+  {
+   "model": "rules",
+   "releasable": true,
+   "reasons": []
+  },
+  {
+   "model": "ollama/llama3.2:3b",
+   "releasable": false,
+   "reasons": [
+    "macro-F1 0.791 below the rules baseline 0.818"
+   ]
+  },
+  {
+   "model": "ollama/qwen2.5:3b-instruct",
+   "releasable": false,
+   "reasons": [
+    "loses on flow success to rules (10 < 11 of 24)",
+    "loses on flow success to ollama/llama3.2:3b (10 < 11 of 24)"
+   ]
+  }
+ ]
+}

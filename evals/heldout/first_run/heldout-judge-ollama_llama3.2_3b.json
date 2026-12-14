@@ -1,0 +1,41 @@
+{
+ "kind": "judge",
+ "split": "heldout",
+ "model": "ollama/llama3.2:3b",
+ "judge": "ollama/qwen2.5:3b-instruct",
+ "texts": 2,
+ "judged": 2,
+ "deterministic_pass": 2,
+ "relevant": 0,
+ "polite": 1,
+ "no_personal_data": 2,
+ "mean_score": 2.5,
+ "rows": [
+  {
+   "episode": "cancel-retention.heldout.1003",
+   "text": "Would you like to provide more information about why you're leaving?",
+   "checks": [],
+   "verdict": {
+    "relevant": false,
+    "polite": true,
+    "no_personal_data": true,
+    "score": 3,
+    "reason": "The feedback is not relevant to the question and should be more direct about why the customer is leaving."
+   },
+   "error": null
+  },
+  {
+   "episode": "cancel-retention.heldout.1004",
+   "text": "I'm leaving because I don't use it enough",
+   "checks": [],
+   "verdict": {
+    "relevant": false,
+    "polite": false,
+    "no_personal_data": true,
+    "score": 2,
+    "reason": "The feedback is not relevant or polite. It lacks detail and could be more constructive."
+   },
+   "error": null
+  }
+ ]
+}

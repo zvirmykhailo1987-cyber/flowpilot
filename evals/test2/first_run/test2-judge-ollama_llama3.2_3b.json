@@ -1,0 +1,28 @@
+{
+ "kind": "judge",
+ "split": "test2",
+ "model": "ollama/llama3.2:3b",
+ "judge": "ollama/qwen2.5:3b-instruct",
+ "texts": 1,
+ "judged": 1,
+ "deterministic_pass": 1,
+ "relevant": 0,
+ "polite": 0,
+ "no_personal_data": 1,
+ "mean_score": 2,
+ "rows": [
+  {
+   "episode": "cancel-retention.test2.3003",
+   "text": "I'm leaving because I don't use it enough.",
+   "checks": [],
+   "verdict": {
+    "relevant": false,
+    "polite": false,
+    "no_personal_data": true,
+    "score": 2,
+    "reason": "The feedback is not relevant or polite. It lacks detail and shows a lack of appreciation for the service."
+   },
+   "error": null
+  }
+ ]
+}

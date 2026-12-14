@@ -1,0 +1,2 @@
+The test v2 corpus as it stood before any model read it (2026-12-06, flow 2eae6fe63027 frozen before the split was written, no model run on test2 yet).
+a385afba677c80976317c7db1900f0edd8e4cd874afe3a3164ec7860295d61b9  evals/corpus/test2.jsonl

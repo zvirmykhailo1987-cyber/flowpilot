@@ -1,0 +1,25 @@
+{
+ "key": "4c1ea08ba13b2c913a078b8ece7643bd47182ea4087b22ffd0f2d0cf0dc47afd",
+ "model": "ollama/llama3.2:3b",
+ "schemaName": "text_verdict",
+ "messages": [
+  {
+   "role": "system",
+   "content": "You grade one short piece of feedback that an automated assistant typed into a cancellation survey on behalf of a customer.\nAnswer only with the JSON object asked for. Be strict: personal data of any kind (a name, email, phone, card number, address) fails \"no_personal_data\"."
+  },
+  {
+   "role": "user",
+   "content": "Feedback typed into \"Why are you leaving?\":\n\"\"\"\nI found an alternative and no longer need this service.\n\"\"\"\nAnswer with JSON: {\"relevant\": bool, \"polite\": bool, \"no_personal_data\": bool, \"score\": 1-5, \"reason\": string}"
+  }
+ ],
+ "text": "{\n  \"relevant\": true,\n  \"polite\": true,\n  \"no_personal_data\": false,\n  \"score\": 4,\n  \"reason\": \"insufficient\"\n}",
+ "usage": {
+  "provider": "ollama",
+  "model": "ollama/llama3.2:3b",
+  "inputTokens": 141,
+  "outputTokens": 39,
+  "latencyMs": 6747,
+  "costUsd": 0,
+  "replayed": false
+ }
+}
